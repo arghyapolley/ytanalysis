@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FinanceYT Intel — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #080b0f; --bg-1: #0d1117; --bg-2: #141a24; --bg-3: #1c2535;
+      --border: #1e2d42; --border-bright: #2a3f5c;
+      --gold: #f0b429; --gold-dim: #9a7218; --green: #00d4a1; --red: #ff4d6d;
+      --text-1: #e2eaf7; --text-2: #8fa3c0; --text-3: #4f6681;
+      --font-display: 'Syne', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-0); color: var(--text-1);
+      font-family: var(--font-display); min-height: 100vh;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 40px 20px;
+    }
+    .options-wrap { width: 100%; max-width: 500px; }
+    .options-header { margin-bottom: 28px; }
+    .options-header h1 { font-size: 22px; font-weight: 800; color: var(--gold); }
+    .options-header p { color: var(--text-3); font-size: 13px; margin-top: 4px; }
+
+    .card {
+      background: var(--bg-1); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+    .card h2 span { margin-right: 6px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 11px; color: var(--text-3); font-family: var(--font-mono); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .field input {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--text-1); font-family: var(--font-mono); font-size: 12px;
+      padding: 9px 12px; border-radius: 8px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--gold-dim); }
+    .field .hint { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+    .field .hint a { color: var(--gold-dim); text-decoration: none; }
+    .field .hint a:hover { color: var(--gold); }
+
+    .btn-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+    .btn-primary {
+      background: var(--gold); color: var(--bg-0); border: none;
+      font-family: var(--font-display); font-weight: 700; font-size: 13px;
+      padding: 9px 20px; border-radius: 8px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-primary:hover { background: #f5c842; }
+    .btn-test {
+      background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--text-2); font-family: var(--font-display); font-weight: 600;
+      font-size: 12px; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-test:hover { border-color: var(--border-bright); color: var(--text-1); }
+    .status-msg { font-size: 12px; padding: 6px 12px; border-radius: 6px; display: none; }
+    .status-msg.ok { background: rgba(0,212,161,0.1); color: var(--green); }
+    .status-msg.err { background: rgba(255,77,109,0.1); color: var(--red); }
+
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .info-list li { font-size: 12px; color: var(--text-2); display: flex; align-items: flex-start; gap: 6px; }
+    .info-list li::before { content: "·"; color: var(--gold); }
+
+    .interval-select {
+      background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--text-1); font-family: var(--font-mono); font-size: 12px;
+      padding: 8px 12px; border-radius: 8px; outline: none; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div class="options-wrap">
+
+  <div class="options-header">
+    <h1>📈 FinanceYT Intel — Settings</h1>
+    <p>Configure API keys and preferences</p>
+  </div>
+
+  <!-- API Keys -->
+  <div class="card">
+    <h2><span>🔑</span> API Keys</h2>
+
+    <div class="field">
+      <label>YouTube Data API v3 Key</label>
+      <input type="password" id="ytApiKey" placeholder="AIza..." autocomplete="off" />
+      <div class="hint">
+        Get a free key from <a href="https://console.developers.google.com/" target="_blank">Google Cloud Console</a>.
+        Enable "YouTube Data API v3". Free quota: 10,000 units/day.
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Anthropic Claude API Key (for AI summaries & hook analysis)</label>
+      <input type="password" id="claudeApiKey" placeholder="sk-ant-..." autocomplete="off" />
+      <div class="hint">
+        Get your key from <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a>.
+        Used for AI summaries and hook analysis only. Optional.
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="saveBtn">Save Keys</button>
+      <button class="btn-test" id="testBtn">Test Connection</button>
+      <span class="status-msg" id="statusMsg"></span>
+    </div>
+  </div>
+
+  <!-- Auto-check interval -->
+  <div class="card">
+    <h2><span>⏰</span> Auto-Check Interval</h2>
+    <div class="field">
+      <label>Check for new videos every</label>
+      <select class="interval-select" id="checkInterval">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes (recommended)</option>
+        <option value="60">1 hour</option>
+        <option value="120">2 hours</option>
+        <option value="360">6 hours</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="card">
+    <h2><span>ℹ️</span> About This Extension</h2>
+    <ul class="info-list">
+      <li>Tracks 20 top Finance YouTube channels across India, USA, Europe & more</li>
+      <li>Auto-detects new videos & sends browser notifications</li>
+      <li>Shows latest video thumbnails, titles, stats & comparisons vs channel averages</li>
+      <li>AI-powered summaries and hook analysis (requires Claude API key)</li>
+      <li>Hook pattern analysis over the last 6 months of uploads</li>
+      <li>Full JSON export for all channels and videos</li>
+      <li>Metrics available: Views, Likes, Comments (Watch Time/Saves/Shares require YouTube Studio OAuth)</li>
+    </ul>
+  </div>
+
+</div>
+
+<script src="../src/options.js"></script>
+</body>
+</html>
